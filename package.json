@@ -1,0 +1,12 @@
+{
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  },
+  "name": "jliu-portfolio",
+  "private": true,
+  "scripts": {
+    "test": "npm run validate && playwright test",
+    "validate": "node scripts/validate-site.mjs ."
+  },
+  "type": "module"
+}
