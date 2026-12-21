@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = process.argv[2] || path.resolve('workspace/jliu-portfolio-publish');
-const pages = ['index.html', 'ceramics.html', 'photography.html', 'graphic-design.html'];
+const pages = ['index.html', 'ceramics.html', 'photography.html', 'graphic-design.html', 'about.html'];
 const errors = [];
 const warnings = [];
 
