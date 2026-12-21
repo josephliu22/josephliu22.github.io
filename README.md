@@ -1,2 +1,2 @@
 # josephliu22.github.io
-JLiuWebsite
+JLiu art website
