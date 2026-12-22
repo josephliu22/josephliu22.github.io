@@ -274,8 +274,9 @@ header{position:relative!important}
 .notes-studio h3::after{display:none!important}
 .notes-studio .notes-intro{margin:0!important;text-align:left!important;max-width:600px;font-size:16.5px;line-height:1.65;color:#4a4038}
 .notes-accent{display:block;width:58px;height:6px;margin-top:18px;background:linear-gradient(90deg,var(--clay) 0 38%,#756858 38% 68%,var(--blue) 68%);border-radius:3px;transform:rotate(-1.2deg)}
-.notes-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:22px;align-items:start}
-.notes-card{background:#fffdf8;border:1px solid rgba(36,29,22,.72);padding:14px;box-shadow:6px 6px 0 rgba(117,104,88,.16);min-width:0}
+.notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:22px;align-items:stretch}
+.notes-card{display:flex;flex-direction:column;height:100%;box-sizing:border-box;background:#fffdf8;border:1px solid rgba(36,29,22,.72);padding:14px;box-shadow:6px 6px 0 rgba(117,104,88,.16);min-width:0}
+.notes-carousel{position:relative}
 .notes-viewport{position:relative;overflow:hidden;background:#fff;border:1px solid rgba(36,29,22,.12);touch-action:pan-y;cursor:grab}
 .notes-viewport:active{cursor:grabbing}
 .notes-track{display:flex;transition:transform .45s cubic-bezier(.2,.8,.2,1);will-change:transform}
@@ -283,24 +284,25 @@ header{position:relative!important}
 .notes-slide img,.notes-single img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;user-select:none;-webkit-user-drag:none}
 .notes-slide img{aspect-ratio:4/3}
 .notes-single{margin:0;border:1px solid rgba(36,29,22,.12);background:#fff}
-.notes-single img{aspect-ratio:1/1}
+.notes-single img{aspect-ratio:4/3}
 .notes-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(36,29,22,.65);background:rgba(250,247,240,.94);color:var(--ink);font:400 30px/1 Helvetica,Arial,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
 .notes-arrow:hover,.notes-arrow:focus-visible{background:var(--ink);color:#faf7f0;outline:none}
 .notes-prev{left:12px}.notes-next{right:12px}
 .notes-counter{position:absolute;top:12px;right:12px;z-index:3;background:var(--ink);color:#faf7f0;font-size:11px;font-weight:700;letter-spacing:.12em;padding:5px 8px}
-.notes-dots{display:flex;justify-content:center;gap:8px;padding:13px 0 3px}
+.notes-dots{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;display:flex;justify-content:center;gap:8px;padding:7px 9px;background:rgba(250,247,240,.92);border:1px solid rgba(36,29,22,.18);border-radius:999px}
 .notes-dot{width:9px;height:9px;border-radius:50%;border:1px solid rgba(36,29,22,.7);background:transparent;padding:0;cursor:pointer}
 .notes-dot.active{background:var(--clay);border-color:var(--clay)}
-.notes-meta{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding:10px 2px 9px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.notes-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px;box-sizing:border-box;border-bottom:2px solid var(--ink);padding:10px 2px 9px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .notes-meta span:last-child{color:#756858;text-align:right}
-.notes-note{margin-top:12px;padding:8px 12px;background:repeating-linear-gradient(to bottom,#fffaf0 0 27px,rgba(117,104,88,.16) 27px 28px);border:1px solid rgba(117,104,88,.18)}
+.notes-note{flex:1;margin-top:12px;padding:8px 12px;background:repeating-linear-gradient(to bottom,#fffaf0 0 27px,rgba(117,104,88,.16) 27px 28px);border:1px solid rgba(117,104,88,.18)}
 .notes-row{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:7px 0}
 .notes-row span{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);padding-top:4px}
 .notes-studio .notes-row p{margin:0!important;text-align:left!important;max-width:none;font-size:15.5px;line-height:1.55;color:var(--ink)}
 @media(max-width:760px){
  .notes-grid{grid-template-columns:1fr}
  .notes-card{padding:11px;box-shadow:4px 4px 0 rgba(117,104,88,.16)}
- .notes-slide img{aspect-ratio:1/1}
+ .notes-slide img,.notes-single img{aspect-ratio:1/1}
+ .notes-meta{font-size:10px;letter-spacing:.1em;gap:10px}
  .notes-row{grid-template-columns:92px 1fr;gap:10px}
  .notes-arrow{width:40px;height:40px}
 }
@@ -314,7 +316,7 @@ header{position:relative!important}
   <div class="notes-head">
     <p class="notes-eyebrow">Exploring Surface Textures</p>
     <h3 id="notes-studio-title">Notes from<br>the Studio</h3>
-    <p class="notes-intro">A living archive of experiments — each piece with what I tried and what I learned. Swipe through the green cup to feel how its surface changes.</p>
+    <p class="notes-intro">A living archive of experiments — each piece with what I tried and what I learned.</p>
     <span class="notes-accent" aria-hidden="true"></span>
   </div>
   <div class="notes-grid">
