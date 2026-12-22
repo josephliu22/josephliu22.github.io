@@ -237,7 +237,7 @@ function brushCanvas(pts,kind,uri,crop,alpha,srcScale){
  var xs=pts.map(function(q){return q[0]}),ys=pts.map(function(q){return q[1]});
  var bb={x:Math.min.apply(null,xs),y:Math.min.apply(null,ys)};bb.width=Math.max.apply(null,xs)-bb.x;bb.height=Math.max.apply(null,ys)-bb.y;var pad=44;
  var cv=document.createElement('canvas');cv.className='brush-canvas'+(kind==='wc'?' brush-wc':kind==='oil'?' brush-oil':'');
- var dpr=Math.min(window.devicePixelRatio||1,1.5);
+ var dpr=Math.min(window.devicePixelRatio||1,1.15);
  cv.width=Math.ceil((bb.width+pad*2)*dpr);cv.height=Math.ceil((bb.height+pad*2)*dpr);
  cv.style.cssText='position:absolute;left:'+(bb.x-pad)+'px;top:'+(bb.y-pad)+'px;width:'+(bb.width+pad*2)+'px;height:'+(bb.height+pad*2)+'px;pointer-events:none;z-index:2';
  main.insertBefore(cv,document.getElementById('treasure').nextSibling);
@@ -463,12 +463,38 @@ function upd(){
  var seqN=pencilLines.length,seq=seqN;
  if(!reducedMotion&&seqN){var y0=pencilLines[0].y,y1=pencilLines[seqN-1].y;
   seq=Math.max(0,Math.min(1,(pencilFront-y0)/Math.max(1,y1-y0)))*seqN}
- for(var i=0;i<pencilLines.length;i++){var pl=pencilLines[i];
-  var p=reducedMotion?1:Math.max(0,Math.min(1,seq-i));
-  p=p>=1?1:p<=0?0:Math.max(0.05,Math.round(p*20)/20);
-  if(pl._p===p)continue;pl._p=p;
-  pl.el.setAttribute('stroke-dashoffset',(pl.len*(1-p)).toFixed(1));
-  var vis=p>0;if(pl._vis!==vis){pl._vis=vis;pl.el.style.opacity=vis?'':'0'}}
+ // Perceptible one-at-a-time drawing (Joseph, Dec 21 2026): scroll sets a
+ // target count; a rAF animator draws exactly one line at a time toward it
+ // (~60 lines/sec when close, faster catch-up when far behind so it keeps
+ // up with scrolling and finishes before the watercolor). If scrolling
+ // pauses, the current line finishes and drawing waits at the target.
+ // Scrolling back up un-draws immediately.
+ var pa=pencilLines._anim||(pencilLines._anim={cur:0,target:0,raf:0,last:0,init:0});
+ function renderPencil(from,to){
+  var lo=Math.max(0,Math.floor(Math.min(from,to))-1),hi=Math.min(seqN-1,Math.ceil(Math.max(from,to))+1);
+  for(var i=lo;i<=hi;i++){var pl=pencilLines[i];
+   var p=reducedMotion?1:Math.max(0,Math.min(1,pa.cur-i));
+   p=p>=1?1:p<=0?0:Math.max(0.04,Math.round(p*24)/24);
+   if(pl._p===p)continue;pl._p=p;
+   pl.el.setAttribute('stroke-dashoffset',(pl.len*(1-p)).toFixed(1));
+   var vis=p>0;if(pl._vis!==vis){pl._vis=vis;pl.el.style.opacity=vis?'':'0'}}}
+ if(!pa.init){pa.init=1;pa.cur=reducedMotion?seqN:0;
+  for(var i0=0;i0<seqN;i0++){var pl0=pencilLines[i0];pl0._p=reducedMotion?1:0;pl0._vis=!!reducedMotion;
+   if(!reducedMotion)pl0.el.style.opacity='0'}}
+ pa.target=reducedMotion?seqN:seq;
+ if(reducedMotion||pa.target<pa.cur){var prev=pa.cur;pa.cur=pa.target;renderPencil(prev,pa.cur)}
+ else if(pa.target>pa.cur&&!pa.raf){
+  pa.last=performance.now();
+  var step=function(now){
+   var dt=Math.min(100,now-pa.last);pa.last=now;
+   var goal=Math.min(seqN,Math.ceil(pa.target));var backlog=goal-pa.cur;
+   var rate=backlog>160?340:backlog>50?180:75; // lines per second
+   var prev=pa.cur;
+   pa.cur=Math.min(goal,pa.cur+rate*dt/1000);
+   renderPencil(prev,pa.cur);
+   if(pa.cur<goal)pa.raf=requestAnimationFrame(step);
+   else pa.raf=0};
+  pa.raf=requestAnimationFrame(step)}
  // brush canvases: feathered mask front (long wet bleed for watercolor, shorter for oil)
  var canvases=document.querySelectorAll('.brush-canvas');
  canvases.forEach(function(cv){
