@@ -434,7 +434,7 @@ function upd(){
   sf=Math.round(sf*200)/200;
   if(sp._sf!==sf){sp._sf=sf;sp.style.clipPath=sf>=1?'none':'inset(0 0 '+((1-sf)*100).toFixed(1)+'% 0)'}}
  // pencil scratches draw themselves in view as scrolling reaches them:
- // no marks on a fresh load (front above the segment top), then the front
+ // first 5 lines already present on a fresh load, then the front
  // ramps into the visible viewport (~62% height) over the first short
  // scroll and holds there, so marks appear where the user is looking;
  // a final catch-up finishes the segment before the watercolor lead
@@ -459,12 +459,12 @@ function upd(){
  // the path and the scroll front maps to a sequential count, so exactly one
  // line is mid-draw at any moment -- it finishes before the next begins.
  // Pacing is tied to scroll (front holds ~62% of the viewport), so lines
- // keep appearing while the view scrolls and never lag behind it; zero at
- // load, all drawn before the watercolor lead arrives.
+ // keep appearing while the view scrolls and never lag behind it; 5 lines
+ // already present at load, all drawn before the watercolor lead arrives.
  if(pencilLines.length&&!pencilLines._sorted){pencilLines.sort(function(a,b){return a.y-b.y});pencilLines._sorted=1}
  var seqN=pencilLines.length,seq=seqN;
  if(!reducedMotion&&seqN){var y0=pencilLines[0].y,y1=pencilLines[seqN-1].y;
-  seq=Math.max(0,Math.min(1,(pencilFront-y0)/Math.max(1,y1-y0)))*seqN}
+  seq=Math.max(Math.min(5,seqN),Math.max(0,Math.min(1,(pencilFront-y0)/Math.max(1,y1-y0)))*seqN)}
  // Perceptible one-at-a-time drawing (Joseph, Dec 21 2026): scroll sets a
  // target count; a rAF animator draws exactly one line at a time toward it
  // (~60 lines/sec when close, faster catch-up when far behind so it keeps
@@ -474,7 +474,7 @@ function upd(){
  var pa=pencilLines._anim||(pencilLines._anim={cur:0,target:0,raf:0,last:0,init:0});
  function drawPencilLine(ctx,pl,p,ox,oy){ctx.strokeStyle='rgba(40,40,42,'+pl.alpha+')';ctx.lineWidth=pl.width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(pl.x1-ox,pl.y1-oy);ctx.lineTo(pl.x1+(pl.x2-pl.x1)*p-ox,pl.y1+(pl.y2-pl.y1)*p-oy);ctx.stroke()}
  function renderPencil(from,to){if(!pencilCv)return;var done=reducedMotion?seqN:Math.min(seqN,Math.floor(pa.cur));if(done>pencilCv.drawn){for(var i=pencilCv.drawn;i<done;i++)drawPencilLine(pencilCv.sctx,pencilLines[i],1,0,0);pencilCv.drawn=done}else if(done<pencilCv.drawn){pencilCv.sctx.save();pencilCv.sctx.setTransform(1,0,0,1,0,0);pencilCv.sctx.clearRect(0,0,pencilCv.settled.width,pencilCv.settled.height);pencilCv.sctx.restore();for(var i2=0;i2<done;i2++)drawPencilLine(pencilCv.sctx,pencilLines[i2],1,0,0);pencilCv.drawn=done}var pi=done,pp=reducedMotion?0:pa.cur-pi;pp=pp>=1?0:pp<=0?0:Math.max(0.04,Math.round(pp*24)/24);var key=pi+'/'+pp;if(pencilCv.partialKey===key)return;pencilCv.partialKey=key;if(!pp||pi>=seqN){pencilCv.partial.style.display='none';return}var pl=pencilLines[pi],pad=4,bx=Math.min(pl.x1,pl.x2)-pad,by=Math.min(pl.y1,pl.y2)-pad,bw=Math.abs(pl.x2-pl.x1)+pad*2,bh=Math.abs(pl.y2-pl.y1)+pad*2;var pc=pencilCv.partial;pc.width=Math.ceil(bw*pencilCv.dpr);pc.height=Math.ceil(bh*pencilCv.dpr);pc.style.width=bw+'px';pc.style.height=bh+'px';pc.style.left=bx+'px';pc.style.top=by+'px';pc.style.display='block';pencilCv.pctx.scale(pencilCv.dpr,pencilCv.dpr);drawPencilLine(pencilCv.pctx,pl,pp,bx,by)}
- if(!pa.init){pa.init=1;pa.cur=reducedMotion?seqN:0;renderPencil(0,pa.cur)}
+ if(!pa.init){pa.init=1;pa.cur=reducedMotion?seqN:Math.min(5,seqN);renderPencil(0,pa.cur)}
  pa.target=reducedMotion?seqN:seq;
  if(reducedMotion||pa.target<pa.cur){var prev=pa.cur;pa.cur=pa.target;renderPencil(prev,pa.cur)}
  else if(pa.target>pa.cur&&!pa.raf){
