@@ -59,11 +59,7 @@ if (indexes.length) {
   if (JSON.stringify(indexes) !== JSON.stringify(expected)) {
     errors.push('photography.html: photo indexes are missing, duplicated, or out of order.');
   }
-  let supplied = 0;
-  for (let i = 1; i <= 5; i++) {
-    const js = read(`assets/photo-data-${i}.js`);
-    supplied += (js.match(/data:image\/(?:jpeg|webp);base64,/g) || []).length;
-  }
+  const supplied = (photography.match(/data-img="s\d+-p\d+-[^"]+"/g) || []).length;
   if (supplied !== indexes.length) {
     errors.push(`photography.html: ${indexes.length} photo slots but ${supplied} supplied photos.`);
   }
