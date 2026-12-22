@@ -6,6 +6,7 @@ const pages = [
   { path: '/photography.html', title: /Photography — JLiu/, heading: /^Photography$/ },
   { path: '/graphic-design.html', title: /Graphic Design — JLiu/, heading: /^Graphic Design$/ },
   { path: '/about.html', title: /About — JLiu/, heading: /Journey through Art/ },
+  { path: '/contact.html', title: /Contact — JLiu/, heading: /^Contact$/ },
 ];
 
 async function openChecked(page, path) {

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — JLiu</title>
+<meta name="description" content="Contact JLiu — ceramics, photography and art. Instagram @jliuart.">
+<style>
+:root{--ink:#241d16;--paper:#faf7f0;--clay:#b56545;--blue:#1f4468;--ochre:#c98a2d;--muted:#4a4038}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+header{padding:34px 6vw 20px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);position:relative;z-index:10}
+h1{font-size:clamp(38px,4.5vw,56px);letter-spacing:-1.5px;margin:0}
+h1 a{color:inherit;text-decoration:none}
+nav{display:flex;align-items:center;gap:20px}
+nav a,.dropdown button{color:var(--ink);text-decoration:none;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:1px;background:none;border:0;font-family:inherit;cursor:pointer;padding:0}
+.dropdown{position:relative}
+.menu{display:none;position:absolute;right:0;top:calc(100% + 10px);background:rgba(250,247,240,.96);border:1px solid rgba(90,70,50,.16);border-radius:14px;padding:10px 16px;min-width:190px;box-shadow:0 16px 40px rgba(70,50,30,.14);z-index:20}
+.menu a{display:block;padding:7px 0;text-transform:none;letter-spacing:0;font-size:15px}
+.dropdown:hover .menu,.dropdown:focus-within .menu,.dropdown.open .menu{display:block}
+.shapes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.shapes i{position:absolute;opacity:.11}
+.shapes .c{width:210px;height:210px;border-radius:50%;background:var(--clay);top:12%;left:3%}
+.shapes .s{width:170px;height:170px;background:var(--blue);top:20%;right:5%;transform:rotate(11deg);border-radius:14px}
+.shapes .t{width:0;height:0;border-left:82px solid transparent;border-right:82px solid transparent;border-bottom:150px solid var(--ochre);bottom:8%;left:9%}
+.shapes .c2{width:92px;height:92px;border-radius:50%;background:var(--blue);bottom:16%;right:13%}
+main{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:64px 24px 90px;text-align:center}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--clay)}
+h2{font-size:clamp(54px,11vw,124px);line-height:.92;letter-spacing:-.02em;margin:14px 0 10px;text-transform:uppercase}
+.bar{width:64px;height:7px;margin:22px auto;border-radius:4px;transform:rotate(-1.4deg);
+  background:linear-gradient(90deg,var(--clay) 0 34%,var(--ochre) 34% 67%,var(--blue) 67%)}
+.lede{max-width:560px;margin:0 auto;font-size:18px;line-height:1.65;color:var(--muted)}
+.card{margin:48px auto 0;max-width:560px;background:rgba(255,255,255,.62);border:1px solid rgba(90,70,50,.14);
+  border-radius:46% 54% 52% 48%/30% 34% 66% 70%;padding:56px 44px;transform:rotate(-.7deg);
+  box-shadow:0 18px 44px rgba(70,50,30,.10)}
+.card .label{letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--muted)}
+.card a.handle{display:inline-block;margin-top:12px;font-size:clamp(30px,6vw,44px);font-weight:700;letter-spacing:-.01em;
+  color:var(--blue);text-decoration:none;border-bottom:4px solid var(--ochre);padding-bottom:2px;transition:transform .25s ease,color .25s ease}
+.card a.handle:hover{color:var(--clay);transform:rotate(-1deg) scale(1.03)}
+.card p{color:var(--muted);line-height:1.6;margin:18px auto 0;max-width:380px}
+.topics{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:40px auto 0;max-width:620px}
+.topics span{border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;background:rgba(255,255,255,.5)}
+.topics span:nth-child(2){transform:rotate(-1.4deg);border-color:var(--clay);color:var(--clay)}
+.topics span:nth-child(3){transform:rotate(1.2deg);border-color:var(--blue);color:var(--blue)}
+.topics span:nth-child(4){transform:rotate(-.8deg);border-color:var(--ochre);color:#9a6a1c}
+.note{margin:44px auto 0;max-width:520px;color:var(--muted);line-height:1.65;font-size:15.5px}
+footer{position:relative;z-index:1;padding:30px 6vw;color:#6b5d4f;font-size:14px;text-align:center}
+@media(max-width:700px){
+  header{padding:24px 20px 14px;flex-wrap:wrap;gap:10px}
+  nav{gap:14px}
+  main{padding:44px 18px 70px}
+  .card{padding:46px 28px}
+}
+@media(prefers-reduced-motion:reduce){.card a.handle{transition:none}}
+</style>
+</head>
+<body>
+<div class="shapes" aria-hidden="true"><i class="c"></i><i class="s"></i><i class="t"></i><i class="c2"></i></div>
+<header>
+  <h1><a href="index.html" aria-label="JLiu">JLiu</a></h1>
+  <nav>
+    <span class="dropdown"><button type="button">Work ▾</button><span class="menu"><a href="ceramics.html">Ceramics</a><a href="photography.html">Photography</a><a href="graphic-design.html">Graphic Design</a></span></span>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<main>
+  <div class="kicker">Say hello</div>
+  <h2>Contact</h2>
+  <div class="bar" aria-hidden="true"></div>
+  <p class="lede">Questions about a piece, a commission, a photoshoot, or just want to talk clay? The fastest way to reach JLiu is on Instagram.</p>
+
+  <div class="card">
+    <div class="label">Instagram</div>
+    <a class="handle" href="https://www.instagram.com/jliuart/" target="_blank" rel="noopener">@jliuart</a>
+    <p>Send a direct message — new work, sales, and studio life are posted there first.</p>
+  </div>
+
+  <!-- EMAIL SLOT (not public yet): if Joseph approves an email address at review,
+       add a second card here with a mailto: link. No email is shown until then. -->
+
+  <div class="topics" aria-label="Inquiry topics">
+    <span>Commissions</span><span>Pieces for sale</span><span>Photoshoots</span><span>Collaborations</span>
+  </div>
+
+  <p class="note">Art that enhances life with wonder.</p>
+</main>
+<footer>JLiu — ceramics, photography, art</footer>
+<script>
+document.querySelectorAll('.dropdown>button').forEach(function(b){
+  b.addEventListener('click',function(e){e.stopPropagation();b.parentElement.classList.toggle('open')});
+});
+document.addEventListener('click',function(){
+  document.querySelectorAll('.dropdown.open').forEach(function(d){d.classList.remove('open')});
+});
+</script>
+</body>
+</html>
