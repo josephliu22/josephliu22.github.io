@@ -353,13 +353,28 @@ function upd(){
   var sf=reducedMotion?1:Math.max(0,Math.min(1,(lead-trailBounds[sk])/Math.max(1,trailBounds[sk+1]-trailBounds[sk])));
   sf=Math.round(sf*200)/200;
   if(sp._sf!==sf){sp._sf=sf;sp.style.clipPath=sf>=1?'none':'inset(0 0 '+((1-sf)*100).toFixed(1)+'% 0)'}}
- // pencil scratches draw themselves in only as scrolling reaches them:
- // the pencil front starts at the segment top on a fresh load (scrollTop 0,
- // so no marks are present yet) and sweeps to the segment end by the time
- // the 75% scroll lead gets there; scrolling back up un-draws them.
+ // pencil scratches draw themselves in view as scrolling reaches them:
+ // no marks on a fresh load (front above the segment top), then the front
+ // ramps into the visible viewport (~62% height) over the first short
+ // scroll and holds there, so marks appear where the user is looking;
+ // a final catch-up finishes the segment before the watercolor lead
+ // arrives. Scrolling back up un-draws them.
  var pencilEnd=trailBounds.length>1?trailBounds[1]:0;
- var leadAtTop=clientH*0.75-mainTop;
- var pencilFront=reducedMotion?pencilEnd+200:(pencilEnd>leadAtTop?-120+(lead-leadAtTop)*(pencilEnd+120)/(pencilEnd-leadAtTop):lead);
+ var sTop=d.scrollTop,rampS=clientH*0.35;
+ var holdFront=sTop+clientH*0.62-mainTop;
+ var pencilFront;
+ if(reducedMotion)pencilFront=pencilEnd+200;
+ else if(sTop<rampS){var rf=sTop/Math.max(1,rampS);rf=rf*rf*(3-2*rf);
+  pencilFront=-40+((rampS+clientH*0.62-mainTop)+40)*rf}
+ else pencilFront=holdFront;
+ if(!reducedMotion){
+  var sLeadEnd=pencilEnd+mainTop-clientH*0.75;
+  var sCatch=Math.max(rampS,sLeadEnd-550);
+  if(sTop>sCatch){
+   var cf=Math.min(1,(sTop-sCatch)/Math.max(1,sLeadEnd-sCatch));
+   var catchBase=sCatch+clientH*0.62-mainTop;
+   var catchFront=catchBase+cf*((pencilEnd+120)-catchBase);
+   if(catchFront>pencilFront)pencilFront=catchFront}}
  for(var i=0;i<pencilLines.length;i++){var pl=pencilLines[i];
   var p=reducedMotion?1:Math.max(0,Math.min(1,(pencilFront-pl.y)/110));
   p=Math.round(p*20)/20;
