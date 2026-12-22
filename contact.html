@@ -53,6 +53,34 @@ footer{position:relative;z-index:1;padding:30px 6vw;color:#6b5d4f;font-size:14px
 }
 @media(prefers-reduced-motion:reduce){.card a.handle{transition:none}}
 </style>
+<style id="dropdown-hybrid">
+header,body>nav{position:relative!important}
+header,body>nav{z-index:60!important}
+.dropdown{position:static!important}
+.dropdown .menu{
+  box-sizing:border-box; z-index:70!important;
+  background:#faf7f0!important; color:#241d16!important;
+  left:auto!important; right:6vw!important; top:100%!important;
+  min-width:218px; padding:0!important;
+  border:1px solid #241d16; border-top:3px solid #756858; border-radius:0!important;
+  box-shadow:none!important;
+}
+.dropdown .menu a{
+  display:block!important; color:#241d16!important; margin:0!important; padding:12px 18px!important;
+  border-radius:0!important; text-align:left!important; line-height:1.25!important;
+  font-family:Helvetica,Arial,sans-serif!important; font-size:13px!important;
+  font-weight:700!important; letter-spacing:1px!important; text-transform:uppercase!important;
+  text-decoration:none!important; box-shadow:inset 0 0 0 0 #756858;
+}
+.dropdown .menu a + a{border-top:1px solid rgba(36,29,22,.16)}
+.dropdown .menu a:hover,.dropdown .menu a:focus-visible{
+  background:rgba(117,104,88,.13)!important; color:#241d16!important;
+  box-shadow:inset 3px 0 0 0 #756858; outline:none;
+}
+@media(max-width:700px){
+  .dropdown .menu{right:12px!important; min-width:200px; max-width:calc(100vw - 24px)!important}
+}
+</style>
 </head>
 <body>
 <div class="shapes" aria-hidden="true"><i class="c"></i><i class="s"></i><i class="t"></i><i class="c2"></i></div>
