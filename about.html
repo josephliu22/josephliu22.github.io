@@ -157,6 +157,11 @@ header,body>nav{z-index:60!important}
   background:rgba(117,104,88,.13)!important; color:#241d16!important;
   box-shadow:inset 3px 0 0 0 #756858; outline:none;
 }
+/* Dropdown color squares (Dec 22, 2026) */
+.dropdown .menu a{display:flex!important;align-items:center;gap:12px}
+.dropdown .menu a::before{content:"";flex:0 0 auto;width:11px;height:11px;background:#b56545}
+.dropdown .menu a:nth-child(2)::before{background:#1f4468}
+.dropdown .menu a:nth-child(3)::before{background:#c98a2d}
 @media(max-width:700px){
   .dropdown .menu{right:12px!important; min-width:200px; max-width:calc(100vw - 24px)!important}
 }
