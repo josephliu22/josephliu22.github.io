@@ -59,7 +59,7 @@ if (indexes.length) {
   if (JSON.stringify(indexes) !== JSON.stringify(expected)) {
     errors.push('photography.html: photo indexes are missing, duplicated, or out of order.');
   }
-  const supplied = (photography.match(/assets\/photography\/selected\/[^"']+\.webp/g) || []).length;
+  const supplied = (photography.match(/data-img="s\d+-p\d+-[^"]+"/g) || []).length;
   if (supplied !== indexes.length) {
     errors.push(`photography.html: ${indexes.length} photo slots but ${supplied} supplied photos.`);
   }
