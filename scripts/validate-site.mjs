@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = process.argv[2] || path.resolve('workspace/jliu-portfolio-publish');
-const pages = ['index.html', 'ceramics.html', 'photography.html', 'graphic-design.html', 'about.html'];
+const pages = ['index.html', 'ceramics.html', 'photography.html', 'graphic-design.html', 'about.html', 'contact.html'];
 const errors = [];
 const warnings = [];
 
@@ -62,7 +62,7 @@ if (indexes.length) {
   let supplied = 0;
   for (let i = 1; i <= 5; i++) {
     const js = read(`assets/photo-data-${i}.js`);
-    supplied += (js.match(/data:image\/jpeg;base64,/g) || []).length;
+    supplied += (js.match(/data:image\/(?:jpeg|webp);base64,/g) || []).length;
   }
   if (supplied !== indexes.length) {
     errors.push(`photography.html: ${indexes.length} photo slots but ${supplied} supplied photos.`);
