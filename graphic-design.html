@@ -171,24 +171,8 @@ body.unified-contact>.shapes,body.unified-graphic-design>.bg-shapes,body.unified
 </style></head><body class="unified-graphic-design"><div class="bg-shapes" aria-hidden="true"><span class="s circle"></span><span class="s square"></span><span class="s triangle"></span><span class="s circle small"></span><span class="s square small"></span><span class="s triangle small"></span></div><header><h1><a href="index.html" aria-label="JLiu" style="color:inherit;text-decoration:none">JLiu</a></h1><nav><div class="dropdown"><button>Work ▾</button><div class="menu"><a href="ceramics.html">Ceramics</a><a href="photography.html">Photography</a><a href="graphic-design.html">Graphic Design</a></div></div><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header><section id="graphic-design"><h2>Graphic Design</h2><div class="grid"><div class="card">Posters</div><div class="card">Branding</div><div class="card">Typography</div></div></section><footer id="contact">Contact — <a href="https://www.instagram.com/jliuart/" target="_blank" rel="noopener">Instagram @jliuart</a></footer><script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.15});
 document.querySelectorAll('section,.card,.hero,.clouds').forEach(el=>{el.classList.add('reveal');io.observe(el)});
-addEventListener('scroll',()=>{const y=scrollY;const s=document.querySelector('.shapes');if(s)s.style.transform=`translateY(${y*.35}px) rotate(${y*.12}deg) scale(${1+y/2000})`},{passive:true});
 </script>
 
 
-<script>
-const _bgs=document.querySelectorAll('.bg-shapes .s');let _bgt=false;addEventListener('scroll',()=>{if(_bgt)return;_bgt=true;requestAnimationFrame(()=>{_bgt=false;const y=scrollY;_bgs.forEach((el,i)=>{
- if(i===0){el.style.transform=`translateY(${-y*1.2}px)`;el.style.opacity=Math.max(0,.18-y/2500)} // big red circle float up out
- else if(i===3){el.style.transform=`translateY(${y*y/900}px) rotate(${y*.08}deg)`;el.style.opacity=Math.max(0,.18-y/3000)} // gravity drop
- else if(i===1){el.style.transform=`rotate(${y*.4}deg)`} // clockwise
- else if(i===4){el.style.transform=`rotate(${-y*.4}deg)`} // counter
- else if(i===2){el.style.transform=`translateX(${y*1.2}px)`;el.style.opacity=Math.max(0,.18-y/2500)}else{el.style.transform=`translateY(${-y*.08}px)`} })});},{passive:true});
-</script>
 
-<script>
-addEventListener('scroll',()=>{const y=scrollY;
- const c=document.querySelector('.hero .circle'); if(c)c.style.transform=`translateY(${-y*.6}px)`;
- const s=document.querySelector('.hero .square'); if(s){s.style.transform=`translateX(${y*1.4}px) rotate(${y*.3}deg)`;s.style.opacity=Math.max(0,.85-y/1800);}
- const tr=document.querySelector('.hero .triangle'); if(tr)tr.style.transform=`translateY(${y*.3}px) rotate(${-y*.15}deg)`;
-},{passive:true});
-</script>
 <script id="work-menu-toggle">document.querySelectorAll('.dropdown>button').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();b.parentElement.classList.toggle('open')})});</script></body></html>
