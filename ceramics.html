@@ -618,26 +618,10 @@ body.unified-contact>.shapes,body.unified-graphic-design>.bg-shapes,body.unified
 <footer id="contact">Contact — <a href="https://www.instagram.com/jliuart/" target="_blank" rel="noopener">Instagram @jliuart</a></footer><script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.15});
 document.querySelectorAll('section,.card,.hero,.clouds').forEach(el=>{el.classList.add('reveal');io.observe(el)});
-addEventListener('scroll',()=>{const y=scrollY;const s=document.querySelector('.shapes');if(s)s.style.transform=`translateY(${y*.35}px) rotate(${y*.12}deg) scale(${1+y/2000})`},{passive:true});
 </script>
 
 
-<script>
-const _bgs=document.querySelectorAll('.bg-shapes .s');let _bgt=false;addEventListener('scroll',()=>{if(_bgt)return;_bgt=true;requestAnimationFrame(()=>{_bgt=false;const y=scrollY;_bgs.forEach((el,i)=>{
- if(i===0){el.style.transform=`translateY(${-y*1.2}px)`;el.style.opacity=Math.max(0,.18-y/2500)} // big red circle float up out
- else if(i===3){el.style.transform=`translateY(${y*y/900}px) rotate(${y*.08}deg)`;el.style.opacity=Math.max(0,.18-y/3000)} // gravity drop
- else if(i===1){el.style.transform=`rotate(${y*.4}deg)`} // clockwise
- else if(i===4){el.style.transform=`rotate(${-y*.4}deg)`} // counter
- else if(i===2){el.style.transform=`translateX(${y*1.2}px)`;el.style.opacity=Math.max(0,.18-y/2500)}else{el.style.transform=`translateY(${-y*.08}px)`} })});},{passive:true});
-</script>
 
-<script>
-addEventListener('scroll',()=>{const y=scrollY;
- const c=document.querySelector('.hero .circle'); if(c)c.style.transform=`translateY(${-y*.6}px)`;
- const s=document.querySelector('.hero .square'); if(s){s.style.transform=`translateX(${y*1.4}px) rotate(${y*.3}deg)`;s.style.opacity=Math.max(0,.85-y/1800);}
- const tr=document.querySelector('.hero .triangle'); if(tr)tr.style.transform=`translateY(${y*.3}px) rotate(${-y*.15}deg)`;
-},{passive:true});
-</script>
 
 <script>
 const sauceIo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');sauceIo.unobserve(e.target)}})},{threshold:.25});
@@ -723,18 +707,21 @@ document.querySelectorAll('img[data-img]').forEach(function(img){
  const imgs=[...wrap.querySelectorAll('.sf-stage img')],dots=[...wrap.querySelectorAll('.sf-dot')],
  bar=wrap.querySelector('[data-sf-bar]'),view=wrap.querySelector('[data-sf-view]');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){imgs.forEach(im=>im.style.opacity=1);return}
- let ticking=false;
+ let ticking=false,wrapTop=0,wrapH=0,lastP=-1,lastActive=-1;
+ function measure(){const r=wrap.getBoundingClientRect();wrapTop=r.top+scrollY;wrapH=wrap.offsetHeight}
  function update(){ticking=false;
-  const r=wrap.getBoundingClientRect(),total=wrap.offsetHeight-innerHeight;
-  const p=total>0?Math.min(1,Math.max(0,-r.top/total)):0;
+  const total=wrapH-innerHeight;
+  const p=total>0?Math.min(1,Math.max(0,(scrollY-wrapTop)/total)):0;
+  if(Math.abs(p-lastP)<0.0005)return;lastP=p;
   const pos=p*(imgs.length-1);
   imgs.forEach((im,i)=>{im.style.opacity=Math.max(0,1-Math.abs(pos-i))});
   const active=Math.round(pos);
-  dots.forEach((d,i)=>d.classList.toggle('active',i===active));
+  if(active!==lastActive){lastActive=active;
+   dots.forEach((d,i)=>d.classList.toggle('active',i===active));
+   if(view)view.textContent='View 0'+(active+1)+' / 03';}
   if(bar)bar.style.width=(p*100)+'%';
-  if(view)view.textContent='View 0'+(active+1)+' / 03';
  }
  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
- addEventListener('resize',update);update();
+ addEventListener('resize',()=>{measure();lastP=-1;update()});measure();update();
 })();
 </script></body></html>

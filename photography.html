@@ -375,44 +375,10 @@ body.unified-photography .entry::after{background-image:var(--noise),linear-grad
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.15});
 document.querySelectorAll('section,.card,.hero,.clouds').forEach(el=>{el.classList.add('reveal');io.observe(el)});
-addEventListener('scroll',()=>{const y=scrollY;const s=document.querySelector('.shapes');if(s)s.style.transform=`translateY(${y*.35}px) rotate(${y*.12}deg) scale(${1+y/2000})`},{passive:true});
 </script>
 
 
-<script>
-(function(){
-  var shapes=Array.prototype.slice.call(document.querySelectorAll('.bg-shapes .s'));
-  if(!shapes.length)return;
-  var ticking=false,lastY=-1;
-  function update(){
-    ticking=false;
-    var y=window.scrollY||0;
-    if(Math.abs(y-lastY)<0.5)return;
-    lastY=y;
-    var c=Math.min(y,3000);
-    shapes.forEach(function(el,i){
-      if(i===0){el.style.transform='translate3d(0,'+(-c*1.2)+'px,0)';el.style.opacity=Math.max(0,.22-c/2500);}
-      else if(i===3){el.style.transform='translate3d(0,'+(c*c/900)+'px,0) rotate('+(c*.08)+'deg)';el.style.opacity=Math.max(0,.22-c/3000);}
-      else if(i===1){el.style.transform='translate3d(0,0,0) rotate('+(c*.4)+'deg)';}
-      else if(i===4){el.style.transform='translate3d(0,0,0) rotate('+(-c*.4)+'deg)';}
-      else if(i===2){el.style.transform='translate3d('+(c*1.2)+'px,0,0)';el.style.opacity=Math.max(0,.22-c/2500);}
-      else{el.style.transform='translate3d(0,'+(-c*.08)+'px,0)';}
-    });
-  }
-  addEventListener('scroll',function(){
-    if(!ticking){ticking=true;requestAnimationFrame(update);}
-  },{passive:true});
-  update();
-})();
-</script>
 
-<script>
-addEventListener('scroll',()=>{const y=scrollY;
- const c=document.querySelector('.hero .circle'); if(c)c.style.transform=`translateY(${-y*.6}px)`;
- const s=document.querySelector('.hero .square'); if(s){s.style.transform=`translateX(${y*1.4}px) rotate(${y*.3}deg)`;s.style.opacity=Math.max(0,.85-y/1800);}
- const tr=document.querySelector('.hero .triangle'); if(tr)tr.style.transform=`translateY(${y*.3}px) rotate(${-y*.15}deg)`;
-},{passive:true});
-</script>
 <script>
 document.querySelectorAll('.diary-grid').forEach(function(grid){
  var total=grid.querySelectorAll('img').length;
